@@ -114,6 +114,8 @@ A client addition normally contains:
 
 Keep the client method context-aware. Never construct raw API requests, manually concatenate query strings, or duplicate session handling in provider resources/actions. Avoid breaking exported interfaces unless the change is necessary; update all mocks and consumers in the same change.
 
+If the required client method does not exist upstream, do not simulate completion in the provider. Create or update a standalone upstream client contract with exact models, errors, API version, tests, and acceptance criteria; mark the coverage entry `blocked-by-client` or `upstream-contract-ready`. Only change it to `implemented` after the provider pins a released client version or immutable reviewed commit and the focused provider tests pass.
+
 ## 4. Select the Terraform/OpenTofu abstraction
 
 Choose the smallest abstraction that matches the remote behavior:
